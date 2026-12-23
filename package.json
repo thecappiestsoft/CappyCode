@@ -1,0 +1,11 @@
+{
+  "name": "kapicode",
+  "version": "1.0.0",
+  "description": "Interpretery C#, Javy i C++ w czystym JavaScripcie dla kursów KapiPasta (offline, bez bibliotek)",
+  "main": "index.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "author": "CappySoft.pl",
+  "license": "MIT",
+  "private": true
+}
