@@ -1,4 +1,4 @@
-/* ===== KapiSharp: mini-interpreter C# – lekser =====
+/* ===== CappySharp: mini-interpreter C# – lekser =====
    Zamienia tekst programu na tokeny. Błędy zgłasza w stylu kompilatora C# (CSxxxx). */
 (function (G) {
 'use strict';
@@ -21,7 +21,7 @@ const OPS = ['>>=', '<<=', '??=', '...', '=>', '==', '!=', '<=', '>=', '&&', '||
 
 const ID_START = /[\p{L}_]/u, ID_PART = /[\p{L}\p{N}_]/u;
 
-// L = { kw, ops, java } – tryb Javy (KapiJava): bez $"…"/@"…", '@' to adnotacja, '->' to lambda
+// L = { kw, ops, java } – tryb Javy (CappyJava): bez $"…"/@"…", '@' to adnotacja, '->' to lambda
 function lex(src, lineOff = 0, colOff = 0, L) {
   const JAVA = !!(L && L.java); const CPP = !!(L && L.cpp); const KW = (L && L.kw) || KEYWORDS; const OPL = (L && L.ops) || OPS;
   const toks = [];

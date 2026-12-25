@@ -1,6 +1,6 @@
-/* ===== KapiC++: projekt – wszystkie pliki .h/.cpp -> jedno drzewo KapiSharp =====
+/* ===== CappyC++: projekt – wszystkie pliki .h/.cpp -> jedno drzewo CappySharp =====
    1) preprocesor + tokeny + struktura każdego pliku, 2) wspólny kontekst (klasy, enumy, prototypy, definicje poza klasą),
-   3) emisja tokenów KapiSharp, 4) scalenie klas partial (prototyp + definicja Klasa::metoda), wirtualność jak w C++,
+   3) emisja tokenów CappySharp, 4) scalenie klas partial (prototyp + definicja Klasa::metoda), wirtualność jak w C++,
    5) sprawdzenia jak w MSVC: #include (C2065/C3861), using namespace std, brakujące definicje (LNK2019). */
 (function (G) {
 'use strict';
@@ -57,8 +57,8 @@ function scanClass(it, F, ctx) {
     if (isId(t) && /^TEST_(METHOD|METHOD_INITIALIZE|METHOD_CLEANUP|CLASS_INITIALIZE|CLASS_CLEANUP)$/.test(t.v)) { const c = closeP(T, k + 1, F.file); const e = skipBody(T, c + 1, F.file); k = e; continue; }
     if (isId(t, 'BEGIN_TEST_METHOD_ATTRIBUTE')) { while (k < it.to && !isId(T[k], 'END_TEST_METHOD_ATTRIBUTE')) k++; k = closeP(T, k + 1, F.file) + 1; continue; }
     if (isT(t, 'using') || isT(t, 'typedef') || isT(t, 'enum') || (isT(t, 'friend') && (isT(T[k + 1], 'class') || isT(T[k + 1], 'struct')))) { k = skipDecl(T, k, F.file); continue; }
-    if (isT(t, 'class') || isT(t, 'struct')) throw cerr('KAPI', 'KapiC++ does not support nested classes – declare the class outside', t, F.file);
-    if (isT(t, 'template')) throw cerr('KAPI', 'KapiC++ does not support templates – write the function for a concrete type', t, F.file);
+    if (isT(t, 'class') || isT(t, 'struct')) throw cerr('KAPI', 'CappyC++ does not support nested classes – declare the class outside', t, F.file);
+    if (isT(t, 'template')) throw cerr('KAPI', 'CappyC++ does not support templates – write the function for a concrete type', t, F.file);
     const friend = isT(t, 'friend');
     const d = declHead(T, friend ? k + 1 : k, F.file, friend ? null : it.name, ctx);
     if (!d) throw cerr('C2059', `syntax error: '${t.v}'`, t, F.file);
@@ -155,7 +155,7 @@ function emitFile(F, ctx) {
     if (it.testClass) E(O(t, '['), ID(t, 'TestClass'), O(t, ']'));
     if (info.fixture) E(O(t, '['), ID(t, 'GFixture'), O(t, ']'));
     E(W(t, 'public'), ID(t, 'partial'), W(t, 'class'), ID(t, it.name));
-    if (info.bases.length > 1) throw cerr('KAPI', 'KapiC++ supports single inheritance only', info.bases[1].tok, file);
+    if (info.bases.length > 1) throw cerr('KAPI', 'CappyC++ supports single inheritance only', info.bases[1].tok, file);
     if (info.bases.length) { const b = info.bases[0]; const ty = parseType(b.toks, 0, ctx, file) || { toks: [ID(b.tok, b.name)] }; E(O(b.tok, ':'), ...ty.toks); if (b.acc !== 'public') E(O(b.tok, '['), O(b.tok, ']')); }
     E(O(T[it.from - 1], '{'));
     const pt = it.bases.find(b => b.name === 'TestWithParam');
@@ -271,7 +271,7 @@ function emitFile(F, ctx) {
   }
   function emitFunc(it) {
     const t = it.tok;
-    if (it.tmpl) throw cerr('KAPI', 'KapiC++ does not support templates – write the function for a concrete type', t, file);
+    if (it.tmpl) throw cerr('KAPI', 'CappyC++ does not support templates – write the function for a concrete type', t, file);
     if (it.qual) {
       const info = ctx.classes.get(it.qual);
       if (!info) throw cerr('C2653', `'${it.qual}': is not a class or namespace name`, t, file);

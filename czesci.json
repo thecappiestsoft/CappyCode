@@ -3,5 +3,5 @@
   "mstest": ["cs/mstest.js"],
   "java": ["java/jtrans.js", "java/jruntime.js", "java/junit.js"],
   "cpp": ["cpp/ctrans.js", "cpp/cemit.js", "cpp/cproject.js", "cpp/cruntime.js", "cpp/cstd.js", "cpp/cpptest.js"],
-  "api": ["kapicode.js"]
+  "api": ["cappycode.js"]
 }

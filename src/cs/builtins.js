@@ -1,4 +1,4 @@
-/* ===== KapiSharp: biblioteka standardowa (Console, Math, Convert, string, kolekcje, LINQ, pliki, wyjątki) ===== */
+/* ===== CappySharp: biblioteka standardowa (Console, Math, Convert, string, kolekcje, LINQ, pliki, wyjątki) ===== */
 (function (G) {
 'use strict';
 const CS = G.CS;
@@ -19,7 +19,7 @@ const DEFMSG = {
 };
 function defExc(name, base, ns) {
   const C = { name, native: true, ns: ns || 'System', base: base ? EXC[base] : null, kind: 'class', fields: new Map(), props: new Map(), methods: new Map(), ctors: [], ops: new Map(), ifaces: [], sv: {}, sinit: true,
-    nget: { Message: o => o.f.Message, InnerException: o => o.f.InnerException, ParamName: o => o.f.ParamName === undefined ? null : o.f.ParamName, StackTrace: o => '   at Program.Main()', Source: () => 'KapiPasta' },
+    nget: { Message: o => o.f.Message, InnerException: o => o.f.InnerException, ParamName: o => o.f.ParamName === undefined ? null : o.f.ParamName, StackTrace: o => '   at Program.Main()', Source: () => 'CappyPasta' },
     nctor(o, args) {
       // find nearest native class to decide default message
       let nc = o.cls; while (nc && !nc.native) nc = nc.base;
@@ -227,9 +227,9 @@ P.getBuiltinStatic = function (tn, n, nd, fr, soft) {
       if (n === 'ForegroundColor') return new EnumVal(BENUMS.ConsoleColor, this.fg === null ? 7 : this.fg);
       if (n === 'BackgroundColor') return new EnumVal(BENUMS.ConsoleColor, this.bg === null ? 0 : this.bg);
       if (n === 'WindowWidth' || n === 'BufferWidth') return I(120); if (n === 'WindowHeight') return I(30);
-      if (n === 'KeyAvailable') return false; if (n === 'Title') return this.title || 'KapiPasta'; if (n === 'CursorLeft' || n === 'CursorTop') return I(0);
+      if (n === 'KeyAvailable') return false; if (n === 'Title') return this.title || 'CappyPasta'; if (n === 'CursorLeft' || n === 'CursorTop') return I(0);
       break;
-    case 'Environment': if (n === 'NewLine') return '\n'; if (n === 'TickCount' || n === 'TickCount64') return I(Date.now() % 2147483647); if (n === 'UserName') return 'kapi'; if (n === 'MachineName') return 'KAPIPASTA'; if (n === 'ProcessorCount') return I(4); if (n === 'Version') return '8.0.0'; break;
+    case 'Environment': if (n === 'NewLine') return '\n'; if (n === 'TickCount' || n === 'TickCount64') return I(Date.now() % 2147483647); if (n === 'UserName') return 'kapi'; if (n === 'MachineName') return 'CAPPYPASTA'; if (n === 'ProcessorCount') return I(4); if (n === 'Version') return '8.0.0'; break;
     case 'DateTime': if (n === 'Now' || n === 'UtcNow') return new BObj('DateTime', { d: nowWall() }); if (n === 'Today') { const d = nowWall(); d.setUTCHours(0, 0, 0, 0); return new BObj('DateTime', { d }); } if (n === 'MinValue') { const d = UTC(2000, 0, 1); d.setUTCFullYear(1); return new BObj('DateTime', { d }); } if (n === 'MaxValue') return new BObj('DateTime', { d: UTC(9999, 11, 31, 23, 59, 59, 999) }); break;
     case 'Random': if (n === 'Shared') return new BObj('Random', { rnd: Math.random }); break;
     case 'TimeSpan': if (n === 'Zero') return new BObj('TimeSpan', { ms: 0 }); break;
@@ -874,6 +874,6 @@ CS.classify = function (e, res, it) {
   if (e instanceof CS.Exit) return;
   if (e instanceof CS.Timeout) { res.kind = 'timeout'; res.etype = 'Timeout'; res.err = 'Timeout'; return; }
   if (e instanceof CS.StackOverflow || CS.isStackErr(e)) { res.kind = 'runtime'; res.etype = 'StackOverflowException'; res.line = e.line || null; res.err = 'Stack overflow.'; res.msg = 'Stack overflow.'; return; }
-  res.kind = 'internal'; res.etype = 'InternalError'; res.err = 'KapiSharp internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e));
+  res.kind = 'internal'; res.etype = 'InternalError'; res.err = 'CappySharp internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e));
 };
 })(typeof window !== 'undefined' ? window : globalThis);

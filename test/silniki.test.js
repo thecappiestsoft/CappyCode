@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const out = (l, src, o) => { const r = K.run(l, src, o); assert.equal(r.err, null); return r.out; };
 
 test('wersja jest taka sama w package.json, API i liście zmian', () => {
-  assert.equal(K.load(['cs', 'api']).KapiCode.version, K.version);
+  assert.equal(K.load(['cs', 'api']).CappyCode.version, K.version);
   assert.match(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8'), new RegExp('^## ' + K.version.replace(/\./g, '\\.') + ' ', 'm'));
 });
 test('czesci.json opisuje dokładnie pliki z src/', () => {
@@ -14,9 +14,9 @@ test('czesci.json opisuje dokładnie pliki z src/', () => {
   assert.deepEqual(walk(path.join(ROOT, 'src')).sort(), Object.values(K.parts).flat().sort());
 });
 test('każda część działa z samym „cs”', () => {
-  assert.deepEqual([...K.load(['cs', 'api']).KapiCode.languages()], ['cs']);
-  assert.deepEqual([...K.load(['cs', 'java', 'api']).KapiCode.languages()], ['cs', 'java']);
-  assert.deepEqual([...K.load(['cs', 'cpp', 'api']).KapiCode.languages()], ['cs', 'cpp']);
+  assert.deepEqual([...K.load(['cs', 'api']).CappyCode.languages()], ['cs']);
+  assert.deepEqual([...K.load(['cs', 'java', 'api']).CappyCode.languages()], ['cs', 'java']);
+  assert.deepEqual([...K.load(['cs', 'cpp', 'api']).CappyCode.languages()], ['cs', 'cpp']);
 });
 
 test('C#: program, wejście i pliki danych', () => {
@@ -63,5 +63,5 @@ test('testy jednostkowe: MSTest, JUnit, GoogleTest, CppUnitTest', () => {
 test('złe użycie API daje czytelny błąd', () => {
   assert.throws(() => K.run('php', ''), /nieznany język/); assert.throws(() => K.run('toString', ''), /nieznany język/);
   assert.throws(() => K.run('java', '', { data: {} }), /tylko w C#/);
-  assert.throws(() => K.load(['cs', 'api']).KapiCode.run('java', ''), /wczytaj pliki silnika/);
+  assert.throws(() => K.load(['cs', 'api']).CappyCode.run('java', ''), /wczytaj pliki silnika/);
 });

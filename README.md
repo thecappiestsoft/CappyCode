@@ -1,31 +1,31 @@
 <!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
-# KapiCode
+# CappyCode
 
-Interpretery **C#**, **Javy** i **C++** w czystym JavaScripcie, wspólne dla kursów KapiPasta. Działają bez serwera, bez bibliotek i bez internetu, także po otwarciu strony z `file://`.
+Interpretery **C#**, **Javy** i **C++** w czystym JavaScripcie, wspólne dla kursów CappyPasta. Działają bez serwera, bez bibliotek i bez internetu, także po otwarciu strony z `file://`.
 
 *Pure JavaScript interpreters for teaching subsets of C#, Java and C++. No server, no dependencies, works offline. Error messages follow .NET, javac and MSVC.*
 
 | Część | Pliki | Co robi | Wymaga |
 |---|---|---|---|
-| `cs` | `src/cs/` (lexer, parser, runtime, builtins, check) | KapiSharp: podzbiór C# 12 | – |
+| `cs` | `src/cs/` (lexer, parser, runtime, builtins, check) | CappySharp: podzbiór C# 12 | – |
 | `mstest` | `src/cs/mstest.js` | projekty z wielu plików (`CS.script`) i MSTest | `cs` |
-| `java` | `src/java/` | KapiJava: Java i JUnit 5 | `cs` |
-| `cpp` | `src/cpp/` | KapiC++: C++, CppUnitTest i GoogleTest | `cs` |
-| `api` | `src/kapicode.js` | jedno API dla wszystkich języków (opcjonalne) | `cs` |
+| `java` | `src/java/` | CappyJava: Java i JUnit 5 | `cs` |
+| `cpp` | `src/cpp/` | CappyC++: C++, CppUnitTest i GoogleTest | `cs` |
+| `api` | `src/cappycode.js` | jedno API dla wszystkich języków (opcjonalne) | `cs` |
 
-Java i C++ są tłumaczone na drzewo składni KapiSharp, dlatego zawsze potrzebują części `cs`. Lista plików w kolejności wczytywania jest w `czesci.json`.
+Java i C++ są tłumaczone na drzewo składni CappySharp, dlatego zawsze potrzebują części `cs`. Lista plików w kolejności wczytywania jest w `czesci.json`.
 
 ## Użycie
 
 ```js
-const KapiCode = require('./KapiCode');            // Node; w przeglądarce: window.KapiCode
+const CappyCode = require('./CappyCode');            // Node; w przeglądarce: window.CappyCode
 
-const r = KapiCode.run('cs', 'int n = int.Parse(Console.ReadLine()); Console.WriteLine(n * 2);', { stdin: '21' });
+const r = CappyCode.run('cs', 'int n = int.Parse(Console.ReadLine()); Console.WriteLine(n * 2);', { stdin: '21' });
 // { ok, out, err, kind, type, file, line, col, raw }
 
-KapiCode.run('java', { 'Main.java': '…', 'Punkt.java': '…' }, { main: 'Main.java' });
-KapiCode.run('cs', 'Console.Write(File.ReadAllText("a.txt"));', { data: { 'a.txt': 'raz' } });   // wirtualne pliki
-KapiCode.test('cpp', { 'KTest.cpp': '…' }, { framework: 'gtest' }).tests;                        // albo 'cppunit'
+CappyCode.run('java', { 'Main.java': '…', 'Punkt.java': '…' }, { main: 'Main.java' });
+CappyCode.run('cs', 'Console.Write(File.ReadAllText("a.txt"));', { data: { 'a.txt': 'raz' } });   // wirtualne pliki
+CappyCode.test('cpp', { 'KTest.cpp': '…' }, { framework: 'gtest' }).tests;                        // albo 'cppunit'
 ```
 
 - `kind`: `null`, `compile`, `runtime`, `timeout` (przekroczony limit kroków) albo `internal` (błąd interpretera).
@@ -40,10 +40,10 @@ Dotychczasowe funkcje działają bez zmian i to z nich korzystają kursy: `CS.ru
 
 | Aplikacja | Katalog | Części |
 |---|---|---|
-| KapiPasta-CS, KapiPasta-WPF | `js/cs/` | `cs` |
-| KapiPasta-Algorytmy, KapiPasta-Testy-Jednostkowe | `js/engines/` | `cs`, `mstest`, `java`, `cpp` |
-| KapiPasta-Android | `js/engines/` | `cs`, `java` (kopia nie jest wczytywana) |
-| KapiPasta-Matura-Z-Informatyki | `vendor/kapisharp/` | te same pliki silników, jeszcze bez `kapicode.json` |
+| CappyPasta-CS, CappyPasta-WPF | `js/cs/` | `cs` |
+| CappyPasta-Algorytmy, CappyPasta-Testy-Jednostkowe | `js/engines/` | `cs`, `mstest`, `java`, `cpp` |
+| CappyPasta-Android | `js/engines/` | `cs`, `java` (kopia nie jest wczytywana) |
+| CappyPasta-Matura-Z-Informatyki | `vendor/kapisharp/` | te same pliki silników, jeszcze bez `cappycode.json` |
 
 Każda aplikacja trzyma własną kopię plików. Jak ją podmienić, opisuje [INTEGRACJA.md](INTEGRACJA.md).
 
@@ -53,7 +53,7 @@ Każda aplikacja trzyma własną kopię plików. Jak ją podmienić, opisuje [IN
 npm test
 ```
 
-Poprawki wprowadza się tylko tutaj. Po zmianie: podnieś wersję w `package.json` i `src/kapicode.js`, opisz ją w `CHANGELOG.md`, uruchom testy, a potem podmień kopie w aplikacjach i porównaj wyniki kursów.
+Poprawki wprowadza się tylko tutaj. Po zmianie: podnieś wersję w `package.json` i `src/cappycode.js`, opisz ją w `CHANGELOG.md`, uruchom testy, a potem podmień kopie w aplikacjach i porównaj wyniki kursów.
 
 ## Znane błędy
 

@@ -1,4 +1,4 @@
-/* ===== KapiC++: biblioteka standardowa C++ na interpreterze KapiSharp =====
+/* ===== CappyC++: biblioteka standardowa C++ na interpreterze CappySharp =====
    Włączana flagą it.cpp (opts.cpp). Semantyka wartości (kopiowanie obiektów i kontenerów przy przypisaniu i przekazaniu
    przez wartość), referencje T& (parametry, zmienne, for (auto& x : v)), konwersje liczbowe jak w C++ (int/unsigned/double,
    bool jako 0/1), strumienie cout/cin/stringstream z formatowaniem (%g, fixed, setprecision, setw), std::string jako wartość,
@@ -913,7 +913,7 @@ P.strMut = function (r, s, n, a, nd) {
     case 'swap': { const o = a[0]; this.err('C2664', 'use std::swap(a, b)', nd); return o; }
     case 'begin': return new CIter(null, 0, r);
     case 'end': return new CIter(null, s.length, r);
-    case 'rbegin': case 'rend': this.err('KAPI', 'KapiC++ does not support reverse iterators – use reverse(s.begin(), s.end())', nd);
+    case 'rbegin': case 'rend': this.err('KAPI', 'CappyC++ does not support reverse iterators – use reverse(s.begin(), s.end())', nd);
   }
 };
 P.vecCall = function (v, n, a, nd, raw) {
@@ -1124,6 +1124,6 @@ P.getStaticMember = function (tn, n, e, fr, soft) {
 CS.cppEnumScoped = (it) => { for (const [, E] of it.enums) if (E.decl && E.decl.cppScoped) E.cppScoped = true; };
 
 CS.cppInstall = function (it) { it.cin = { s: (it.opts.stdin || '').replace(/\r/g, ''), p: 0, shown: 0 }; };
-// tryb KapiC++: nadpisane metody wspólnego interpretera wywołują oryginał, gdy interpreter nie jest w trybie KapiC++
+// tryb CappyC++: nadpisane metody wspólnego interpretera wywołują oryginał, gdy interpreter nie jest w trybie CappyC++
 Object.getOwnPropertyNames(P).forEach(k => { const o = __ORIG_CPP[k], impl = P[k]; if (typeof o === 'function' && typeof impl === 'function' && impl !== o && !impl.__guarded) { const g = function () { return this.cpp ? impl.apply(this, arguments) : o.apply(this, arguments); }; g.__guarded = true; P[k] = g; } });
 })(typeof window !== 'undefined' ? window : globalThis);

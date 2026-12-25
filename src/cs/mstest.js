@@ -1,4 +1,4 @@
-/* ===== KapiMSTest: MSTest (Microsoft.VisualStudio.TestTools.UnitTesting) na interpreterze KapiSharp =====
+/* ===== CappyMSTest: MSTest (Microsoft.VisualStudio.TestTools.UnitTesting) na interpreterze CappySharp =====
    CS.mstest(files)            -> { tests: [{ id, cls, name, status, msg, file, line, ms, etype }], out, err?, file?, line?, phase? }
    CS.script(files, main, in)  -> { out, err?, etype?, file?, line? }
    files = { 'Kalkulator.cs': '…', 'KalkulatorTests.cs': '…' } – jak projekt aplikacji konsolowej + projekt testów w jednym
@@ -425,7 +425,7 @@ CS.mstest = function (files, opts = {}) {
   } catch (e) {
     if (e instanceof CsError) { errOut(e, res, it); res.tests = []; }
     else if (e instanceof CS.Timeout) { res.err = 'Timeout'; res.timeout = true; }
-    else { res.internal = true; res.err = 'KapiSharp internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); }
+    else { res.internal = true; res.err = 'CappySharp internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); }
   } finally { CS.curFile = null; }
   if (warn.length) res.warn = warn;
   delete res.segs;

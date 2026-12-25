@@ -1,4 +1,4 @@
-/* ===== KapiC++: emiter – elementy pliku C++ (ctrans.js) -> tokeny KapiSharp =====
+/* ===== CappyC++: emiter – elementy pliku C++ (ctrans.js) -> tokeny CappySharp =====
    Ciała funkcji są tłumaczone instrukcja po instrukcji (deklaracje zmiennych, for zakresowy, case, try/catch, makra
    GoogleTest), a wyrażenia token po tokenie (std::, ::, ->, rzutowania, lambdy, listy {…}, tymczasowe obiekty Typ(…)). */
 (function (G) {
@@ -63,14 +63,14 @@ function Emitter(T, file, ctx, src) {
       E(O(t, '('), O(t, '('), ...ty.toks, O(t, ')'), O(t, '(')); xexpr(p + 1, c); E(O(t, ')'), O(t, ')'));
       return c + 1;
     }
-    if (isT(t, 'sizeof')) fail('KAPI', 'KapiC++ does not support sizeof – use .size()', t);
-    if (isT(t, 'new') || isT(t, 'delete')) fail('KAPI', `KapiC++ does not support '${t.v}' (pointers) – create objects directly: Klasa obiekt(…);`, t);
-    if (isT(t, 'typeid') || isT(t, 'decltype')) fail('KAPI', `KapiC++ does not support '${t.v}'`, t);
+    if (isT(t, 'sizeof')) fail('KAPI', 'CappyC++ does not support sizeof – use .size()', t);
+    if (isT(t, 'new') || isT(t, 'delete')) fail('KAPI', `CappyC++ does not support '${t.v}' (pointers) – create objects directly: Klasa obiekt(…);`, t);
+    if (isT(t, 'typeid') || isT(t, 'decltype')) fail('KAPI', `CappyC++ does not support '${t.v}'`, t);
     // lambda
     if (isT(t, '[') && !operandEnd(prev)) return lambda(k);
     // *it (iterator), &x (adres – brak wskaźników)
     if (isT(t, '*') && !operandEnd(prev) && !isT(prev, '.')) { const j = postfixEnd(k + 1, b); E(ID(t, '__C'), O(t, '.'), ID(t, 'deref'), O(t, '(')); xexpr(k + 1, j); E(O(t, ')')); return j; }
-    if (isT(t, '&') && !operandEnd(prev)) fail('KAPI', 'KapiC++ does not support pointers (&x – address of) – pass the variable by reference (Typ& x)', t);
+    if (isT(t, '&') && !operandEnd(prev)) fail('KAPI', 'CappyC++ does not support pointers (&x – address of) – pass the variable by reference (Typ& x)', t);
     // lista {…} jako argument / wartość
     if (isT(t, '{') && !operandEnd(prev)) { const c = close(k, '{', '}'); E(ID(t, '__C'), O(t, '.'), ID(t, 'brace')); braceArgs(k, c); return c + 1; }
     // get<0>(krotka)
@@ -116,7 +116,7 @@ function Emitter(T, file, ctx, src) {
     if (isT(t, 'throw')) { E(W(t, 'throw')); return k + 1; }
     if (t.t === 'kw') {
       if (isT(t, 'this') || isT(t, 'true') || isT(t, 'false') || isT(t, 'return')) { E(W(t, t.v)); return k + 1; }
-      if (isT(t, 'operator')) fail('KAPI', 'KapiC++: call the operator directly (a == b), not operator==(…)', t);
+      if (isT(t, 'operator')) fail('KAPI', 'CappyC++: call the operator directly (a == b), not operator==(…)', t);
       E(W(t, t.v)); return k + 1;
     }
     if (isId(t)) { E(ID(t, t.v)); return k + 1; }
@@ -278,11 +278,11 @@ function Emitter(T, file, ctx, src) {
     const ds = [];
     for (;;) {
       let ref = first ? ty.ref : false, cref = first ? ty.cref : false;
-      while (isT(T[j], '&') || isT(T[j], '&&') || isT(T[j], '*')) { if (isT(T[j], '*')) fail('KAPI', 'KapiC++ does not support pointers (*) – use references (&), objects and std::vector', T[j]); ref = T[j].v; j++; }
+      while (isT(T[j], '&') || isT(T[j], '&&') || isT(T[j], '*')) { if (isT(T[j], '*')) fail('KAPI', 'CappyC++ does not support pointers (*) – use references (&), objects and std::vector', T[j]); ref = T[j].v; j++; }
       if (isId(T[j]) && isT(T[j + 1], '::') && isId(T[j + 2])) j += 2;
       if (!isId(T[j])) fail('C2059', `syntax error: '${T[j].t === 'str' ? 'string' : T[j].v}'`, T[j]);
       const nt = T[j]; j++;
-      let arr = null; if (isT(T[j], '[')) { const c = close(j, '[', ']'); arr = [j + 1, c]; j = c + 1; if (isT(T[j], '[')) fail('KAPI', 'KapiC++ supports one-dimensional arrays only – use vector<vector<T>>', T[j]); }
+      let arr = null; if (isT(T[j], '[')) { const c = close(j, '[', ']'); arr = [j + 1, c]; j = c + 1; if (isT(T[j], '[')) fail('KAPI', 'CappyC++ supports one-dimensional arrays only – use vector<vector<T>>', T[j]); }
       let init = null;
       if (isT(T[j], '=')) { const e = endAt(j + 1, [',', ';']); init = { k: isT(T[j + 1], '{') && close(j + 1, '{', '}') === e - 1 ? 'brace' : 'expr', a: isT(T[j + 1], '{') ? j + 1 : j + 1, b: e }; j = e; }
       else if (isT(T[j], '(')) {

@@ -1,4 +1,4 @@
-/* ===== KapiJava: biblioteka standardowa Javy na interpreterze KapiSharp =====
+/* ===== CappyJava: biblioteka standardowa Javy na interpreterze CappySharp =====
    Włączana flagą it.java (opts.java). Nadpisuje: formatowanie wartości (5.0, true, [1, 2], {a=1}), metody String/List/Map/Set,
    Math/Integer/Character/Arrays/Collections, Scanner, Random (ten sam algorytm co java.util.Random), LocalDate, wyjątki Javy
    (java.lang.ArithmeticException: / by zero …), System.out.println/printf i String.format. */
@@ -42,7 +42,7 @@ function fqcn(it, o) {
 }
 function jExToString(it, o) { const m = o.f.Message; return fqcn(it, o) + (m === null || m === undefined ? '' : ': ' + m); }
 CS.jfqcn = fqcn;
-// wyjątki rzucane przez KapiSharp -> odpowiedniki z Javy
+// wyjątki rzucane przez CappySharp -> odpowiedniki z Javy
 function mapEx(name, msg, info) {
   switch (name) {
     case 'DivideByZeroException': return ['ArithmeticException', '/ by zero'];
@@ -865,6 +865,6 @@ wrap('eq2', function (orig, a, b) { return this.jeq(a, b); });
 wrap('typeOf', function (orig, v) { if (v === null) return 'null'; return orig.call(this, v); });
 wrap('installEnumsJava', function () { });
 P.jinstall = function () { this.enums.set('DayOfWeek', JDOW); this.enums.set('ChronoUnit', JCHRONO); };
-// tryb KapiJava: nadpisane metody wspólnego interpretera wywołują oryginał, gdy interpreter nie jest w trybie KapiJava
+// tryb CappyJava: nadpisane metody wspólnego interpretera wywołują oryginał, gdy interpreter nie jest w trybie CappyJava
 Object.getOwnPropertyNames(P).forEach(k => { const o = __ORIG_JAVA[k], impl = P[k]; if (typeof o === 'function' && typeof impl === 'function' && impl !== o && !impl.__guarded) { const g = function () { return this.java ? impl.apply(this, arguments) : o.apply(this, arguments); }; g.__guarded = true; P[k] = g; } });
 })(typeof window !== 'undefined' ? window : globalThis);

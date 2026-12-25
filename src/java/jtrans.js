@@ -1,6 +1,6 @@
-/* ===== KapiJava: tłumaczenie tokenów Javy na drzewo składni KapiSharp =====
-   Źródło Javy jest dzielone na tokeny (lekser KapiSharp w trybie Javy), a potem tokeny są przepisywane tak, żeby parser
-   KapiSharp zbudował z nich drzewo: package -> namespace, import -> (zapamiętane), @Adnotacja(…) -> [Atrybut(…)],
+/* ===== CappyJava: tłumaczenie tokenów Javy na drzewo składni CappySharp =====
+   Źródło Javy jest dzielone na tokeny (lekser CappySharp w trybie Javy), a potem tokeny są przepisywane tak, żeby parser
+   CappySharp zbudował z nich drzewo: package -> namespace, import -> (zapamiętane), @Adnotacja(…) -> [Atrybut(…)],
    extends/implements -> ':', for (T x : kol) -> foreach (T x in kol), x -> … -> x => …, X.class -> typeof(X),
    super(…) w konstruktorze -> : base(…), System.out -> JavaIO … Pozycje tokenów (linia, kolumna) zostają, więc błędy
    wskazują właściwe miejsce w pliku .java. */
@@ -11,7 +11,7 @@ const JKW = new Set(('abstract assert boolean break byte case catch char class c
   'implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this ' +
   'throw throws transient try void volatile while true false null').split(' '));
 const JOPS = ['>>>=', '->', '::'].concat(CS.LEX_OPS.filter(o => !['=>', '??=', '??', '?.', '..', '#'].includes(o)));
-// typy Javy -> typy KapiSharp (kolekcje, interfejsy funkcyjne)
+// typy Javy -> typy CappySharp (kolekcje, interfejsy funkcyjne)
 const TYPES = Object.assign(Object.create(null), { ArrayList: 'List', LinkedList: 'List', ArrayDeque: 'List', Queue: 'List', Deque: 'List', Collection: 'IEnumerable', Iterable: 'IEnumerable',
   HashMap: 'Dictionary', LinkedHashMap: 'LinkedHashMap', Map: 'Dictionary', TreeMap: 'SortedDictionary', HashSet: 'HashSet', LinkedHashSet: 'LinkedHashSet', Set: 'HashSet', TreeSet: 'TreeSet',
   Supplier: 'Func', Function: 'Func', BiFunction: 'Func', IntBinaryOperator: 'Func', UnaryOperator: 'Func', BinaryOperator: 'Func', Predicate: 'Predicate', Consumer: 'Action', BiConsumer: 'Action', Runnable: 'Action', Comparator: 'Comparison', Executable: 'Action', Stream: 'IEnumerable', IntStream: 'IEnumerable' });
@@ -99,7 +99,7 @@ function translate(src, file) {
       out.push(mkT(t, 'op', '['), mkT(t, 'op', ']')); continue;
     }
     if (isT(t, '->')) { out.push(mkT(t, 'op', '=>')); continue; }
-    if (isT(t, '::')) throw jerr('method references (::) are not supported in KapiJava – use a lambda', t, file);
+    if (isT(t, '::')) throw jerr('method references (::) are not supported in CappyJava – use a lambda', t, file);
     // X.class -> typeof(X)
     if (isId(t) && isT(T[k + 1], '.') && isT(T[k + 2], 'class')) { out.push(mkT(t, 'kw', 'typeof'), mkT(t, 'op', '('), Object.assign({}, t, { v: TYPES[t.v] || t.v }), mkT(t, 'op', ')')); k += 2; continue; }
     // System.out.println / System.in / System.exit

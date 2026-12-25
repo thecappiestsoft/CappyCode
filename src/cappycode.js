@@ -1,7 +1,7 @@
-/* ===== KapiCode: wspólne API interpreterów C# (KapiSharp), Javy (KapiJava) i C++ (KapiC++) =====
+/* ===== CappyCode: wspólne API interpreterów C# (CappySharp), Javy (CappyJava) i C++ (CappyC++) =====
    Wczytaj po plikach silników. Działa w przeglądarce, w Web Workerze i w Node.
-   KapiCode.run(język, pliki, { main, stdin, data, maxSteps, echo }) -> { ok, out, err, kind, type, file, line, col, raw }
-   KapiCode.test(język, pliki, { framework })                       -> { ok, tests, out, err, kind, type, file, line, col, raw }
+   CappyCode.run(język, pliki, { main, stdin, data, maxSteps, echo }) -> { ok, out, err, kind, type, file, line, col, raw }
+   CappyCode.test(język, pliki, { framework })                       -> { ok, tests, out, err, kind, type, file, line, col, raw }
    język: 'cs' | 'java' | 'cpp';  pliki: tekst programu albo { 'Nazwa.cs': '…' };  kind: null | 'compile' | 'runtime' | 'timeout' | 'internal'
    Starsze funkcje (CS.run, CS.script, CS.mstest, CS.jscript, CS.junit, CS.cppscript, CS.cpptest) działają bez zmian. */
 (function (G) {
@@ -12,9 +12,9 @@ const RUN = { cs: 'script', java: 'jscript', cpp: 'cppscript' };
 const TEST = { cs: 'mstest', java: 'junit', cpp: 'cpptest' };
 
 function engine(lang, fn) {
-  if (!Object.prototype.hasOwnProperty.call(MAIN, lang)) throw new Error(`KapiCode: nieznany język „${lang}” (dostępne: cs, java, cpp)`);
+  if (!Object.prototype.hasOwnProperty.call(MAIN, lang)) throw new Error(`CappyCode: nieznany język „${lang}” (dostępne: cs, java, cpp)`);
   const f = G.CS && G.CS[fn];
-  if (typeof f !== 'function') throw new Error(`KapiCode: brak funkcji CS.${fn} – wczytaj pliki silnika „${lang}” (INTEGRACJA.md)`);
+  if (typeof f !== 'function') throw new Error(`CappyCode: brak funkcji CS.${fn} – wczytaj pliki silnika „${lang}” (INTEGRACJA.md)`);
   return f;
 }
 function kindOf(r) {
@@ -33,12 +33,12 @@ function run(lang, files, o = {}) {
     // jeden plik: CS.run – jedyna droga z wirtualnymi plikami danych (File.ReadAllLines…)
     const names = typeof files === 'string' ? null : Object.keys(files);
     if (!names || o.data) {
-      if (names && names.length !== 1) throw new Error('KapiCode: opcja data działa tylko z programem w jednym pliku .cs');
+      if (names && names.length !== 1) throw new Error('CappyCode: opcja data działa tylko z programem w jednym pliku .cs');
       const name = names ? names[0] : MAIN.cs;
       const r = engine('cs', 'run')(names ? files[name] : files, Object.assign(opts, { stdin, files: Object.assign({}, o.data) }));
       const x = result(r); if (x.err) { x.file = name; if (x.kind === 'compile') x.err = `${name}(${r.line},${r.col}): error ${r.etype}: ${r.msg}`; } x.data = r.files || {}; return x;
     }
-  } else if (o.data) throw new Error('KapiCode: opcja data działa tylko w C#');
+  } else if (o.data) throw new Error('CappyCode: opcja data działa tylko w C#');
   if (typeof files === 'string') files = { [MAIN[lang] || '?']: files };
   return result(engine(lang, RUN[lang])(files, o.main || (files[MAIN[lang]] !== undefined ? MAIN[lang] : Object.keys(files)[0]), stdin, opts));
 }
@@ -48,5 +48,5 @@ function test(lang, files, o = {}) {
   const x = result(r); x.tests = r.tests || []; x.ok = !r.err && x.tests.length > 0 && x.tests.every(t => t.status === 'pass' || t.status === 'skip');
   return x;
 }
-G.KapiCode = { version: VERSION, run, test, languages: () => Object.keys(MAIN).filter(l => G.CS && typeof G.CS[l === 'cs' ? 'run' : RUN[l]] === 'function') };
+G.CappyCode = { version: VERSION, run, test, languages: () => Object.keys(MAIN).filter(l => G.CS && typeof G.CS[l === 'cs' ? 'run' : RUN[l]] === 'function') };
 })(typeof window !== 'undefined' ? window : globalThis);

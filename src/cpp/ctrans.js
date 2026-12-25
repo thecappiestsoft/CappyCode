@@ -1,9 +1,9 @@
-/* ===== KapiC++: tłumaczenie tokenów C++ na drzewo składni KapiSharp =====
-   Plik .cpp/.h jest dzielony na tokeny (lekser KapiSharp w trybie C++), a potem przepisywany na składnię, którą rozumie
-   parser KapiSharp: klasa C++ -> partial class (sekcje public:/private: -> modyfikator przy każdym składniku),
-   funkcje i zmienne globalne -> static partial class __G, std:: / :: / -> -> '.', vector<T> -> vector<T> (typ biblioteki KapiC++),
+/* ===== CappyC++: tłumaczenie tokenów C++ na drzewo składni CappySharp =====
+   Plik .cpp/.h jest dzielony na tokeny (lekser CappySharp w trybie C++), a potem przepisywany na składnię, którą rozumie
+   parser CappySharp: klasa C++ -> partial class (sekcje public:/private: -> modyfikator przy każdym składniku),
+   funkcje i zmienne globalne -> static partial class __G, std:: / :: / -> -> '.', vector<T> -> vector<T> (typ biblioteki CappyC++),
    Typ x(1, 2); -> Typ x = __C.ctor(1, 2);  Typ x{1, 2}; -> __C.brace(1, 2),  for (auto& x : v) -> foreach (var x in __C.refs(v)),
-   TEST_CLASS/TEST_METHOD (CppUnitTest) i TEST/TEST_F/TEST_P + EXPECT_EQ… (GoogleTest) -> klasy z atrybutami dla KapiCppTest.
+   TEST_CLASS/TEST_METHOD (CppUnitTest) i TEST/TEST_F/TEST_P + EXPECT_EQ… (GoogleTest) -> klasy z atrybutami dla CappyCppTest.
    Pozycje tokenów (linia, kolumna) zostają, więc błędy wskazują właściwe miejsce w pliku. */
 (function (G) {
 'use strict';
@@ -14,7 +14,7 @@ const CKW = new Set(('alignas alignof asm auto bool break case catch char class 
   'signed sizeof static static_assert static_cast struct switch template this throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while').split(' '));
 const COPS = ['>>=', '<<=', '...', '->', '::', '==', '!=', '<=', '>=', '&&', '||', '++', '--', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<',
   '{', '}', '(', ')', '[', ']', ';', ',', '.', ':', '?', '+', '-', '*', '/', '%', '&', '|', '^', '!', '~', '=', '<', '>', '#'];
-// typy biblioteki standardowej (bez std:: po using namespace std;) -> nazwa w KapiC++ i nagłówek
+// typy biblioteki standardowej (bez std:: po using namespace std;) -> nazwa w CappyC++ i nagłówek
 const STDT = Object.assign(Object.create(null), {
   string: ['string', 'string'], wstring: ['string', 'string'], vector: ['vector', 'vector'], map: ['map', 'map'], set: ['set', 'set'], multiset: ['multiset', 'set'], unordered_map: ['unordered_map', 'unordered_map'],
   unordered_set: ['unordered_set', 'unordered_set'], pair: ['pair', 'utility'], tuple: ['tuple', 'tuple'], deque: ['deque', 'deque'], stack: ['stack', 'stack'], queue: ['queue', 'queue'], array: ['array', 'array'],
@@ -204,7 +204,7 @@ function typeStart(T, k, ctx) {
   const n = T[j]; if (!isId(n)) return false;
   return !!(STDT[n.v] || ctx.types.has(n.v) || ctx.aliases[n.v] || (ctx.tparams && ctx.tparams.has(n.v)));
 }
-// parsuje typ C++; zwraca { toks (tokeny typu KapiSharp), end, ref, cref, ptr, prim, cls, text }
+// parsuje typ C++; zwraca { toks (tokeny typu CappySharp), end, ref, cref, ptr, prim, cls, text }
 function parseType(T, k, ctx, file) {
   const s = k; let isConst = false;
   const out = []; const W = (t, v) => out.push(word(t, v));
@@ -261,7 +261,7 @@ function parseType(T, k, ctx, file) {
   }
   if (ptr) {
     if (base === 'char' || base === 'wchar_t') { out.length = 0; out.push(word(t0, 'string')); base = 'string'; ptr = false; }
-    else throw cerr('KAPI', 'KapiC++ does not support pointers (*) – use references (&), objects and std::vector', T[k - 1], file);
+    else throw cerr('KAPI', 'CappyC++ does not support pointers (*) – use references (&), objects and std::vector', T[k - 1], file);
   }
   const prim = PRIM.has(base) || ctx.enums.has(base) || base === 'var';
   return { toks: out, end: k, ref, cref: !!ref && isConst, isConst, ptr, prim, base, text, str: base === 'string' };

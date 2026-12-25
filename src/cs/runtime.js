@@ -1,4 +1,4 @@
-/* ===== KapiSharp: runtime (wartości, typy, wykonywanie) ===== */
+/* ===== CappySharp: runtime (wartości, typy, wykonywanie) ===== */
 (function (G) {
 'use strict';
 const CS = G.CS;
@@ -643,7 +643,7 @@ class Interp {
         if (!s.e) { if (!fr.catching) this.err('CS0156', 'A throw statement with no arguments is not allowed outside of a catch clause', s); throw fr.catching; }
         const ex = this.ev(s.e, fr);
         if (ex === null) this.throwEx('NullReferenceException', 'Object reference not set to an instance of an object.', s);
-        if (this.cpp && !(ex instanceof Obj)) this.err('KAPI', 'KapiC++: throw an exception object, e.g. throw invalid_argument("…");', s.e);
+        if (this.cpp && !(ex instanceof Obj)) this.err('KAPI', 'CappyC++: throw an exception object, e.g. throw invalid_argument("…");', s.e);
         if (!this.cpp && (!(ex instanceof Obj) || !this.isSub(ex.cls, this.nativeClass(this.java ? 'Throwable' : 'Exception')))) this.err('CS0155', 'The type caught or thrown must be derived from System.Exception', s.e);
         throw new CsThrow(ex, s.line);
       }

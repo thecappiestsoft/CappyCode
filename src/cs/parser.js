@@ -1,4 +1,4 @@
-/* ===== KapiSharp: parser (tokeny -> drzewo składni) ===== */
+/* ===== CappySharp: parser (tokeny -> drzewo składni) ===== */
 (function (G) {
 'use strict';
 const CS = G.CS;
@@ -181,7 +181,7 @@ function makeParser(T, PO) {
       D.members.push(Object.assign({ k: 'Method', name: 'op_' + op, ret: ty, params: ps, body, exprBody, isOp: true }, base)); return;
     }
     if (ty.n === 'implicit' || ty.n === 'explicit') fail('CS1003', 'Conversion operators are not supported here');
-    if (is('this') && is('[', 1)) fail('CS0000', 'Indexers are not supported in KapiPasta');
+    if (is('this') && is('[', 1)) fail('CS0000', 'Indexers are not supported in CappyPasta');
     const nameTok = pk(); const name = ident();
     if (is('<') && D.kind !== 'enum') { let d = 0; do { if (is('<')) d++; if (is('>')) d--; i++; } while (d > 0); }
     if (is('(')) {
@@ -281,7 +281,7 @@ function makeParser(T, PO) {
         const d = tryDecl(); if (!d) fail('CS1003', 'Syntax error'); eat(';'); d.isUsing = true; return d;
       }
       case 'const': { i++; const d = tryDecl(true); if (!d) fail('CS1001', 'Identifier expected'); eat(';'); d.isConst = true; return d; }
-      case 'goto': fail('CS0000', 'goto is not supported in KapiPasta');
+      case 'goto': fail('CS0000', 'goto is not supported in CappyPasta');
       case 'checked': case 'unchecked': if (is('{', 1)) { i++; return block(); } break;
       case 'lock': { i++; eat('('); expr(); eat(')'); return embedded(); }
     }

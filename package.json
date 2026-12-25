@@ -1,7 +1,7 @@
 {
-  "name": "kapicode",
+  "name": "cappycode",
   "version": "1.0.0",
-  "description": "Interpretery C#, Javy i C++ w czystym JavaScripcie dla kursów KapiPasta (offline, bez bibliotek)",
+  "description": "Interpretery C#, Javy i C++ w czystym JavaScripcie dla kursów CappyPasta (offline, bez bibliotek)",
   "main": "index.js",
   "scripts": { "test": "node --test test/*.test.js" },
   "engines": { "node": ">=20" },

@@ -29,7 +29,7 @@ if (require.main === module) {
       const f = CS[k], w = function (...a) { const as = js(a); let r; depth++; try { r = f.apply(this, a); } finally { depth--; } if (!depth) rec(k, as, js(r)); return r; };
       wrapped.add(w); CS[k] = w;
     }
-    // KapiWPF używa CS.Interp bezpośrednio: zapisujemy start okna i teksty odczytane przez testy zadań
+    // CappyWPF używa CS.Interp bezpośrednio: zapisujemy start okna i teksty odczytane przez testy zadań
     if (W && W.App && !wrapped.has(W.App)) {
       wrapped.add(W.App); const P = W.App.prototype, start = P.start, ui = P.ui;
       P.start = function (...a) { let e = null; try { return start.apply(this, a); } catch (x) { e = x; throw x; } finally { e = e || this.error; rec('wpf.start', js(this.files || ''), e ? js([e.code, e.message, e.line, e.col, e.ex && e.ex.cls && e.ex.cls.name, e.ex && e.ex.f && e.ex.f.Message]) : 'ok'); } };

@@ -4,11 +4,11 @@ Wersje według [SemVer](https://semver.org/lang/pl/). Zmiana wyniku lub komunika
 
 ## 1.0.0 – 2026-12-22
 
-Pierwsze wspólne wydanie. Kod silników jest taki sam jak w KapiPasta-Algorytmy, KapiPasta-Android i KapiPasta-Testy-Jednostkowe. Starsza wersja z KapiPasta-CS i KapiPasta-WPF nie miała żadnej poprawki, której brakowałoby w nowszej.
+Pierwsze wspólne wydanie. Kod silników jest taki sam jak w CappyPasta-Algorytmy, CappyPasta-Android i CappyPasta-Testy-Jednostkowe. Starsza wersja z CappyPasta-CS i CappyPasta-WPF nie miała żadnej poprawki, której brakowałoby w nowszej.
 
-Dodane: `KapiCode.run` i `KapiCode.test`, ładowanie w Node, `tools/podmien.js`, `tools/pomiar.js`, testy.
+Dodane: `CappyCode.run` i `CappyCode.test`, ładowanie w Node, `tools/podmien.js`, `tools/pomiar.js`, testy.
 
-Co zyskują KapiPasta-CS i KapiPasta-WPF:
+Co zyskują CappyPasta-CS i CappyPasta-WPF:
 
 - `DateTime` nie zależy od strefy czasowej ani zmiany czasu,
 - `AddMonths` i `AddYears` przycinają dzień (31 stycznia + miesiąc = 29 lutego, a nie 2 marca),

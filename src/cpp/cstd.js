@@ -1,4 +1,4 @@
-/* ===== KapiC++: funkcje biblioteki standardowej (<algorithm>, <numeric>, <cmath>, <string>, <cctype>, <iomanip>, <utility>) ===== */
+/* ===== CappyC++: funkcje biblioteki standardowej (<algorithm>, <numeric>, <cmath>, <string>, <cctype>, <iomanip>, <utility>) ===== */
 (function (G) {
 'use strict';
 const CS = G.CS;

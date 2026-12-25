@@ -1,4 +1,4 @@
-/* ===== KapiJUnit: JUnit 5 (Jupiter) na interpreterze KapiJava =====
+/* ===== CappyJUnit: JUnit 5 (Jupiter) na interpreterze CappyJava =====
    CS.junit(files)              -> { tests: [{ id, cls, name, status, msg, file, line, ms, etype }], out, err?, file?, line?, phase? }
    CS.jscript(files, main, in)  -> { out, err?, etype?, file?, line? }
    files = { 'Kalkulator.java': '…', 'KalkulatorTest.java': '…' } – src/main/java + src/test/java jednego projektu.
@@ -477,7 +477,7 @@ CS.junit = function (files, opts = {}) {
   } catch (e) {
     if (e instanceof CsError) { errOut(e, res, it); res.tests = []; delete res.kind; }
     else if (e instanceof CS.Timeout) { res.err = 'Timeout'; res.timeout = true; }
-    else { res.internal = true; res.err = 'KapiJava internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); }
+    else { res.internal = true; res.err = 'CappyJava internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)); }
   } finally { CS.curFile = null; }
   if (warn.length) res.warn = warn;
   delete res.segs;

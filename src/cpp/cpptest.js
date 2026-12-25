@@ -1,4 +1,4 @@
-/* ===== KapiCppTest: Microsoft CppUnitTest i GoogleTest na interpreterze KapiC++ =====
+/* ===== CappyCppTest: Microsoft CppUnitTest i GoogleTest na interpreterze CappyC++ =====
    CS.cpptest(files, fw)            -> { tests: [{ id, cls, name, status, msg, file, line, ms, etype }], out, err?, file?, line?, phase? }
    CS.cppscript(files, main, stdin) -> { out, err?, etype?, file?, line?, exitCode }
    files = { 'Kalkulator.h': '…', 'main.cpp': '…', 'KalkulatorTest.cpp': '…' } – projekt aplikacji + projekt testów (rozwiązanie VS).
@@ -84,7 +84,7 @@ CS.msvcMsg = msvc;
 function errOut(e, res, it) {
   if (e instanceof CsError) {
     const r = msvc(e); res.phase = 'compile'; res.file = e.file || null; res.line = e.line || undefined; res.etype = r.code; res.msg = r.msg;
-    res.err = r.code.startsWith('LNK') ? `${(res.file || 'KapiTesty').replace(/\.\w+$/, '')}.obj : error ${r.code}: ${r.msg}` : r.code === 'KAPI' ? `${res.file || ''}(${e.line},${e.col || 1}): KapiC++: ${r.msg}` : `${res.file || 'main.cpp'}(${e.line},${e.col || 1}): error ${r.code}: ${r.msg}`;
+    res.err = r.code.startsWith('LNK') ? `${(res.file || 'KapiTesty').replace(/\.\w+$/, '')}.obj : error ${r.code}: ${r.msg}` : r.code === 'KAPI' ? `${res.file || ''}(${e.line},${e.col || 1}): CappyC++: ${r.msg}` : `${res.file || 'main.cpp'}(${e.line},${e.col || 1}): error ${r.code}: ${r.msg}`;
     if (r.code.startsWith('LNK')) { delete res.line; }
     return res;
   }
@@ -99,7 +99,7 @@ function errOut(e, res, it) {
   }
   if (e instanceof CS.Timeout) { res.err = 'Timeout'; res.timeout = true; res.etype = 'Timeout'; return res; }
   if (e instanceof CS.StackOverflow || CS.isStackErr(e)) { res.err = 'Unhandled exception at 0x00007FF6C2D41F2E in Kapi.exe: 0xC00000FD: Stack overflow.'; res.etype = 'cpp_stackoverflow'; res.line = e.line; res.file = it && it.file; res.exitCode = -1073741571; return res; }
-  res.internal = true; res.err = 'KapiC++ internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : String(e));
+  res.internal = true; res.err = 'CappyC++ internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : String(e));
   return res;
 }
 function exName(ex) { let c = ex.cls; return (c.native ? 'std::' : '') + c.name; }
@@ -169,7 +169,7 @@ function msHost(st) {
           return;
         }
         case 'Fail': fail(it, nd, '', userMsg(it, a[0])); return;
-        case 'IsNull': case 'IsNotNull': it.err('KAPI', 'KapiC++ does not support pointers – Assert::IsNull/IsNotNull are not available', nd); return;
+        case 'IsNull': case 'IsNotNull': it.err('KAPI', 'CappyC++ does not support pointers – Assert::IsNull/IsNotNull are not available', nd); return;
         case 'ExpectException': {
           const tn2 = targs && targs[0] ? targs[0].n : null;
           if (!tn2) it.err('C2783', "'void Microsoft::VisualStudio::CppUnitTestFramework::Assert::ExpectException(_FUNCTOR,const wchar_t *,const Microsoft::VisualStudio::CppUnitTestFramework::__LineInfo *)': could not deduce template argument for '_EXPECTEDEXCEPTION'", nd);
@@ -362,7 +362,7 @@ CS.cpptest = function (files, fw, opts = {}) {
   } catch (e) {
     if (e instanceof CsError) { errOut(e, res, it); res.tests = []; }
     else if (e instanceof CS.Timeout) { res.err = 'Timeout'; res.timeout = true; }
-    else { res.internal = true; res.err = 'KapiC++ internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : String(e)); }
+    else { res.internal = true; res.err = 'CappyC++ internal error: ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : String(e)); }
   } finally { CS.curFile = null; }
   return clean(res);
 };

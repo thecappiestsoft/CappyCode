@@ -1,16 +1,16 @@
-# Integracja KapiCode z aplikacją
+# Integracja CappyCode z aplikacją
 
 Aplikacja ma własną kopię plików, więc działa offline i z `file://`. O wersję kopii dba `tools/podmien.js`.
 
 ## Pierwsze podłączenie
 
-W folderze KapiCode:
+W folderze CappyCode:
 
 ```bash
-node tools/podmien.js ../KapiPasta-Nowa --katalog=js/engines --czesci=cs,mstest,java
+node tools/podmien.js ../CappyPasta-Nowa --katalog=js/engines --czesci=cs,mstest,java
 ```
 
-Skrypt kopiuje pliki do `js/engines/cs/`, `js/engines/java/` i zapisuje w aplikacji `kapicode.json` (wersja, części, skróty plików). Ten plik trzeba dodać do repozytorium.
+Skrypt kopiuje pliki do `js/engines/cs/`, `js/engines/java/` i zapisuje w aplikacji `cappycode.json` (wersja, części, skróty plików). Ten plik trzeba dodać do repozytorium.
 
 Jeśli w aplikacji jest już inna kopia tych plików, skrypt odmówi. Sprawdź różnice i dodaj `--wymus`.
 
@@ -29,11 +29,11 @@ To zwykłe skrypty, nie moduły ES, bo moduły nie działają z `file://`. W Web
 ## Nowa wersja
 
 ```bash
-node tools/podmien.js ../KapiPasta-CS              # podmiana
-node tools/podmien.js ../KapiPasta-CS --sprawdz    # tylko sprawdzenie; kod wyjścia 1 = kopia inna niż w KapiCode
+node tools/podmien.js ../CappyPasta-CS              # podmiana
+node tools/podmien.js ../CappyPasta-CS --sprawdz    # tylko sprawdzenie; kod wyjścia 1 = kopia inna niż w CappyCode
 ```
 
-Ustawienia są brane z `kapicode.json`. Gdy ktoś poprawił plik silnika bezpośrednio w aplikacji, skrypt wskaże go i niczego nie zmieni. Przenieś wtedy poprawkę do KapiCode. `--wymus` nadpisuje takie pliki.
+Ustawienia są brane z `cappycode.json`. Gdy ktoś poprawił plik silnika bezpośrednio w aplikacji, skrypt wskaże go i niczego nie zmieni. Przenieś wtedy poprawkę do CappyCode. `--wymus` nadpisuje takie pliki.
 
 Po zmianie `--czesci` skrypt usuwa pliki części, z których aplikacja rezygnuje. Innych plików nie rusza.
 
@@ -42,9 +42,9 @@ Po zmianie `--czesci` skrypt usuwa pliki części, z których aplikacja rezygnuj
 Samo „OK” z `tools/build.js --check` nie pokaże każdej różnicy. `tools/pomiar.js` zapisuje skrót argumentów i wyniku każdego uruchomienia interpretera w trakcie budowania kursu:
 
 ```bash
-TRACE_OUT=przed.trace node --require ./tools/pomiar.js ../KapiPasta-CS/tools/build.js --check
-node tools/podmien.js ../KapiPasta-CS
-TRACE_OUT=po.trace node --require ./tools/pomiar.js ../KapiPasta-CS/tools/build.js --check
+TRACE_OUT=przed.trace node --require ./tools/pomiar.js ../CappyPasta-CS/tools/build.js --check
+node tools/podmien.js ../CappyPasta-CS
+TRACE_OUT=po.trace node --require ./tools/pomiar.js ../CappyPasta-CS/tools/build.js --check
 node tools/pomiar.js przed.trace po.trace
 ```
 

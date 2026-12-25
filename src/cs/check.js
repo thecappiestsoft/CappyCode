@@ -1,4 +1,4 @@
-/* ===== KapiSharp: analiza statyczna przed uruchomieniem =====
+/* ===== CappySharp: analiza statyczna przed uruchomieniem =====
    Wyłapuje typowe błędy kompilacji, zanim program wypisze cokolwiek:
    CS0103 (nieznana nazwa), CS0246 (nieznany typ), CS0161 (brak return), CS0163/CS8070 (switch bez break),
    CS0128/CS0136 (powtórzona zmienna), CS0103 w metodach klas dla zmiennych z top-level. */
