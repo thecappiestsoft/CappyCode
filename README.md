@@ -1,3 +1,4 @@
+<!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
 # KapiCode
 
 Interpretery **C#**, **Javy** i **C++** w czystym JavaScripcie, wspólne dla kursów KapiPasta. Działają bez serwera, bez bibliotek i bez internetu, także po otwarciu strony z `file://`.
